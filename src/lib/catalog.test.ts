@@ -12,7 +12,7 @@ describe('weekly schedule', () => {
     )
   })
 
-  it('posts Weeks 4 through 7 verbatim', () => {
+  it('posts Weeks 4 through 9 verbatim', () => {
     expect(questionById('week-4')?.prompt).toBe(
       'Which event in American history is most underrated? (Writer to apply own criteria.)',
     )
@@ -27,8 +27,16 @@ describe('weekly schedule', () => {
       'Which historic or current teacher of manifestation has provided the best language to make the art and science of manifestation, using thought to create destiny, for the writer/thinker? (Options include but not limited to Neville Goddard, Charles F Haanel, Florence Scovil Shinn, Jesus Christ, clif high.)',
     )
     expect(questionById('week-7')?.categories).toEqual(['Manifestation', 'Philosophy'])
+    expect(questionById('week-8')?.prompt).toBe(
+      'Describe the practical steps to regenerative farming for either a backyard low-acreage garden or a low-acreage farm or a mid-acreage farm.',
+    )
+    expect(questionById('week-8')?.categories).toEqual(['Natural environment', 'Nutrition'])
+    expect(questionById('week-9')?.prompt).toBe(
+      'Lay out the thematic differences between treatment approaches to common forms of cancer. For example, compare the modern pharmaceutical approach with a holistic non-pharmaceutical treatment approach.',
+    )
+    expect(questionById('week-9')?.categories).toEqual(['Longevity and health', 'Nutrition'])
     expect(WEEKLY_QUESTIONS.every((question) => question.kind === 'weekly')).toBe(true)
-    expect(WEEKLY_QUESTIONS).toHaveLength(7)
+    expect(WEEKLY_QUESTIONS).toHaveLength(9)
   })
 })
 

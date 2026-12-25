@@ -47,7 +47,7 @@ export function HomePage() {
             Welcome to the weekly desk
           </h2>
           <p>
-            This studio is built for a long collaboration. Weeks 1–7 are posted as written. The rest
+            This studio is built for a long collaboration. Weeks 1–9 are posted as written. The rest
             of the library, archive entries, and sample feedback are labeled as samples.
           </p>
           <Link className="btn primary" to="/studio/week-1">
@@ -92,7 +92,7 @@ export function HomePage() {
 
       <section className="card">
         <div className="kicker">Weekly schedule</div>
-        <h2 className="serif">The first seven weeks</h2>
+        <h2 className="serif">The first nine weeks</h2>
         <div className="library-grid">
           {WEEKLY_QUESTIONS.map((question) => (
             <article className="q-card" key={question.id}>

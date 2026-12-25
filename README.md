@@ -13,6 +13,8 @@ Human-written questions, human-written essays, and human evaluation. Thinkers pr
 | 5 | Consider the advantages and drawbacks of enforcing federal immigration law in Minnesota's sanctuary cities. | Civics, Current events |
 | 6 | What was Nikola Tesla's most important contribution? Can include those made during his life or those inventions and thought that have inspired people and technology since his passing. | History, Building, fixing, and mending |
 | 7 | Which historic or current teacher of manifestation has provided the best language to make the art and science of manifestation, using thought to create destiny, for the writer/thinker? (Options include but not limited to Neville Goddard, Charles F Haanel, Florence Scovil Shinn, Jesus Christ, clif high.) | Manifestation, Philosophy |
+| 8 | Describe the practical steps to regenerative farming for either a backyard low-acreage garden or a low-acreage farm or a mid-acreage farm. | Natural environment, Nutrition |
+| 9 | Lay out the thematic differences between treatment approaches to common forms of cancer. For example, compare the modern pharmaceutical approach with a holistic non-pharmaceutical treatment approach. | Longevity and health, Nutrition |
 
 Additional library questions, archive winners, and sample feedback are labeled as samples.
 

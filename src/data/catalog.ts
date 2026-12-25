@@ -76,6 +76,22 @@ export const WEEKLY_QUESTIONS: Question[] = [
     categories: ['Manifestation', 'Philosophy'],
     kind: 'weekly',
   },
+  {
+    id: 'week-8',
+    weekNumber: 8,
+    prompt:
+      'Describe the practical steps to regenerative farming for either a backyard low-acreage garden or a low-acreage farm or a mid-acreage farm.',
+    categories: ['Natural environment', 'Nutrition'],
+    kind: 'weekly',
+  },
+  {
+    id: 'week-9',
+    weekNumber: 9,
+    prompt:
+      'Lay out the thematic differences between treatment approaches to common forms of cancer. For example, compare the modern pharmaceutical approach with a holistic non-pharmaceutical treatment approach.',
+    categories: ['Longevity and health', 'Nutrition'],
+    kind: 'weekly',
+  },
 ]
 
 export const FEATURED_QUESTION = WEEKLY_QUESTIONS[0]

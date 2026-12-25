@@ -84,7 +84,7 @@ export function AppShell() {
       )}
       <Outlet />
       <footer className="footer">
-        Human-only practice. Weeks 1–7 use the posted weekly questions. Additional prompts and
+        Human-only practice. Weeks 1–9 use the posted weekly questions. Additional prompts and
         archive entries are labeled as samples.{' '}
         {mode === 'demo' ? 'Progress is stored in this browser.' : 'Progress is saved to your cloud account.'}
       </footer>
