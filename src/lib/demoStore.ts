@@ -229,17 +229,23 @@ export function demoListEssays(): Essay[] {
   return readJson<Essay[]>(ESSAYS_KEY, [])
 }
 
+function persistableEssay(essay: Essay): Essay {
+  return {
+    ...essay,
+    handwritten: essay.handwritten.map(({ name, mime, path }) => ({ name, mime, path })),
+  }
+}
+
 function saveEssays(essays: Essay[]) {
-  writeJson(ESSAYS_KEY, essays)
+  writeJson(ESSAYS_KEY, essays.map(persistableEssay))
 }
 
 export async function demoAttachPreviews(essay: Essay): Promise<Essay> {
   const handwritten = await Promise.all(
     essay.handwritten.map(async (file) => {
-      if (file.previewUrl) return file
       const blob = await getFile(file.path)
-      if (!blob) return file
-      return { ...file, previewUrl: URL.createObjectURL(blob) }
+      if (!blob) return { name: file.name, mime: file.mime, path: file.path }
+      return { name: file.name, mime: file.mime, path: file.path, previewUrl: URL.createObjectURL(blob) }
     }),
   )
   return { ...essay, handwritten }

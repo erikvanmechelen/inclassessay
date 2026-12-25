@@ -44,8 +44,8 @@ export function WorldMapChart({
           const stop = STOPS[id]
           return (
             <g key={id} onClick={() => onSelect(id)} style={{ cursor: 'pointer' }}>
-              <circle cx={stop.x} cy={stop.y} r="9" fill="#7a2e2a" />
-              <text x={stop.x} y={stop.y + 24} textAnchor="middle" fontSize="10" fill="#3d2b1f">
+              <circle cx={stop.x} cy={stop.y} r="11" fill="#7a2e2a" />
+              <text x={stop.x} y={stop.y + 26} textAnchor="middle" fontSize="15" fill="#3d2b1f">
                 {stop.label}
               </text>
             </g>
