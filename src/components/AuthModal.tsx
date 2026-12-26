@@ -119,7 +119,7 @@ export function AuthModal() {
         </form>
         {mode === 'demo' && (
           <p className="muted" style={{ marginTop: '0.8rem' }}>
-            Demo admin: erik@demo.ice / review-desk. Sample thinker: thinker@demo.ice / think-then-write.
+            Create an account to save essays in this browser. Use the Demo Admin switch to open the review desk.
           </p>
         )}
         {message && <p>{message}</p>}

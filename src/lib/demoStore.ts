@@ -76,53 +76,29 @@ async function getFile(path: string): Promise<Blob | null> {
   return blob
 }
 
+const RETIRED_DEMO_EMAILS = new Set(['erik@demo.ice', 'thinker@demo.ice'])
+
 function seedIfNeeded() {
   const users = readJson<DemoUserRecord[]>(USERS_KEY, [])
-  if (users.length > 0) return
-
-  const admin: DemoUserRecord = {
-    id: 'demo-admin',
-    email: 'erik@demo.ice',
-    password: 'review-desk',
-    displayName: 'Erik',
-    thinkerHandle: 'Desk Keeper',
-    ageBand: '16+',
-    role: 'admin',
-    isPaid: true,
+  const retiredIds = new Set(
+    users.filter((user) => RETIRED_DEMO_EMAILS.has(user.email.toLowerCase())).map((user) => user.id),
+  )
+  if (retiredIds.size > 0) {
+    writeJson(
+      USERS_KEY,
+      users.filter((user) => !retiredIds.has(user.id)),
+    )
+    const sessionId = getDemoSessionUserId()
+    if (sessionId && retiredIds.has(sessionId)) setDemoSessionUserId(null)
+    writeJson(
+      ESSAYS_KEY,
+      readJson<Essay[]>(ESSAYS_KEY, []).filter((essay) => !retiredIds.has(essay.userId)),
+    )
+  } else if (users.length === 0 && localStorage.getItem(USERS_KEY) == null) {
+    writeJson(USERS_KEY, [])
   }
-  const sample: DemoUserRecord = {
-    id: 'demo-sample-thinker',
-    email: 'thinker@demo.ice',
-    password: 'think-then-write',
-    displayName: 'Sample Thinker',
-    thinkerHandle: 'Sample Quill',
-    ageBand: '11-15',
-    role: 'thinker',
-    isPaid: false,
-  }
-  writeJson(USERS_KEY, [admin, sample])
-
-  const sampleEssay: Essay = {
-    id: 'demo-sample-essay',
-    userId: sample.id,
-    thinkerHandle: sample.thinkerHandle,
-    weekNumber: 1,
-    questionId: 'week-1',
-    questionText: 'Explore the health of the American election system.',
-    categories: ['Civics', 'Current events'],
-    ageBand: '11-15',
-    typedBody:
-      'This is a sample Week 1 submission stored in Demo Mode so the Admin Review Desk can be tested before a real cloud account exists. A healthy election needs honest counting, public trust, and citizens who can explain why the rules matter.',
-    outline: '1. Counting 2. Trust 3. Citizen duty',
-    handwritten: [],
-    pledgeAccepted: true,
-    status: 'new',
-    isWinner: false,
-    awardTitle: null,
-    createdAt: nowIso(),
-  }
-  writeJson(ESSAYS_KEY, [sampleEssay])
-  writeJson(FEEDBACK_KEY, [])
+  if (localStorage.getItem(ESSAYS_KEY) == null) writeJson(ESSAYS_KEY, [])
+  if (localStorage.getItem(FEEDBACK_KEY) == null) writeJson(FEEDBACK_KEY, [])
 }
 
 export function initDemoStore() {

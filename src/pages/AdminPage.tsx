@@ -71,7 +71,7 @@ export function AdminPage() {
       <main className="page">
         <section className="card">
           <h1 className="serif">Admin Review Desk</h1>
-          <p>This desk opens for accounts with the admin role. In Demo Mode, sign in as erik@demo.ice or use the Demo Admin toggle.</p>
+          <p>This desk opens for accounts with the admin role. In Demo Mode, use the Demo Admin switch.</p>
         </section>
       </main>
     )

@@ -33,10 +33,7 @@ npm install
 npm run dev
 ```
 
-Without Supabase keys, the app runs in **Demo Mode** and stores accounts, essays, handwritten pages, feedback, and newsletter signups in the browser. Sign out and sign back in as the other demo account to test the writer → admin → writer feedback loop. Seeded demo logins:
-
-- Admin: `erik@demo.ice` / `review-desk`
-- Sample thinker: `thinker@demo.ice` / `think-then-write`
+Without Supabase keys, the app runs in **Demo Mode** and stores accounts, essays, handwritten pages, feedback, and newsletter signups in the browser. Create an account with Sign Up, submit an essay, then turn on the **Demo Admin** switch to review it and leave feedback. Turn Demo Admin off to read that feedback as the thinker.
 
 ## Connect Supabase (real login and Week 1 upload)
 
