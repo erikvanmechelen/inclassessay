@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { FEATURED_QUESTION, WEEKLY_QUESTIONS, questionById } from '../data/catalog'
+import { FEATURED_QUESTION, GET_STARTED_PROMPT, WEEKLY_QUESTIONS, questionById } from '../data/catalog'
 import { computeUnlocks, repetitionRhythm } from './unlocks'
 import type { Essay } from '../types'
 
@@ -38,6 +38,12 @@ describe('weekly schedule', () => {
     expect(WEEKLY_QUESTIONS.every((question) => question.kind === 'weekly')).toBe(true)
     expect(WEEKLY_QUESTIONS).toHaveLength(9)
   })
+
+  it('posts the Get Started onboarding prompt verbatim', () => {
+    expect(questionById('get-started')?.prompt).toBe(GET_STARTED_PROMPT)
+    expect(questionById('get-started')?.kind).toBe('onboarding')
+    expect(questionById('get-started')?.weekNumber).toBe(0)
+  })
 })
 
 describe('unlocks', () => {
@@ -58,6 +64,13 @@ describe('unlocks', () => {
     isWinner: winner,
     awardTitle: winner ? 'Laurel' : null,
     createdAt: new Date().toISOString(),
+  })
+
+  it('awards the onboarding badge after a Get Started essay', () => {
+    const started = { ...essay(0), questionId: 'get-started', weekNumber: 0 }
+    expect(computeUnlocks([started], false).onboardingBadge).toBe(true)
+    expect(computeUnlocks([started], false).essaysCompleted).toBe(1)
+    expect(computeUnlocks([started], false).rhythmWeeks).toBe(0)
   })
 
   it('charts the map after one essay and opens bonus questions after two', () => {

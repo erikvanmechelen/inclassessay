@@ -1,14 +1,18 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { NewsletterSignup } from '../components/NewsletterSignup'
+import { useSession } from '../context/SessionContext'
 import {
   FEATURED_QUESTION,
   FILTER_CATEGORIES,
+  GET_STARTED_QUESTION,
   SAMPLE_LIBRARY,
   WEEKLY_QUESTIONS,
   matchesCategory,
 } from '../data/catalog'
 
 export function HomePage() {
+  const { profile, unlocks } = useSession()
   const [category, setCategory] = useState<string | 'all'>('all')
   const intro = import.meta.env.VITE_INTRO_VIDEO_URL
   const library = useMemo(() => {
@@ -27,6 +31,20 @@ export function HomePage() {
           Age 6+ practice. Write by hand. Think to write. The craft grows by repetition: each week,
           face a new question, and make the next essay better than the last.
         </p>
+      </section>
+
+      <section className="card">
+        <div className="kicker">Get Started · about 5 minutes</div>
+        <h2 className="serif" style={{ marginTop: 0 }}>
+          Begin with one short essay
+        </h2>
+        <p>{GET_STARTED_QUESTION.prompt}</p>
+        <div className="pill-row">
+          <Link className="btn primary" to="/get-started">
+            {unlocks.onboardingBadge ? 'View your First Flight badge' : 'Start the 5-minute essay'}
+          </Link>
+          {!profile && <span className="muted">New thinkers can sign in and finish this first.</span>}
+        </div>
       </section>
 
       <section className="hero-grid">
@@ -153,6 +171,8 @@ export function HomePage() {
           ))}
         </div>
       </section>
+
+      <NewsletterSignup />
     </main>
   )
 }

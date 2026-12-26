@@ -34,8 +34,18 @@ export interface FeedbackRow {
   essay_id: string
   craft_notes: string | null
   reasoning_notes: string | null
+  review_comment: string | null
   created_at: string
   updated_at: string
+}
+
+export interface NewsletterRow {
+  id: string
+  email: string
+  name: string | null
+  segment: string
+  user_id: string | null
+  created_at: string
 }
 
 function asAgeBand(value: string | null | undefined): AgeBand {
@@ -91,7 +101,19 @@ export function mapFeedback(row: FeedbackRow): FeedbackNote {
     essayId: row.essay_id,
     craftNotes: row.craft_notes ?? '',
     reasoningNotes: row.reasoning_notes ?? '',
+    reviewComment: row.review_comment ?? '',
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   }
+}
+
+export function mapNewsletter(row: NewsletterRow) {
+  return {
+    id: row.id,
+    email: row.email,
+    name: row.name ?? '',
+    segment: row.segment === 'member' ? 'member' : 'non_member',
+    userId: row.user_id,
+    createdAt: row.created_at,
+  } as const
 }

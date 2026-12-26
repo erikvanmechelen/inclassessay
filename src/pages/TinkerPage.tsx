@@ -49,10 +49,22 @@ export function TinkerPage() {
         const note = feedback.find((item) => item.essayId === essay.id)
         return (
           <article className="card" key={essay.id}>
-            <div className="kicker">{essay.weekNumber ? `Week ${essay.weekNumber}` : 'Library'}</div>
+            <div className="kicker">
+              {essay.questionId === 'get-started' || essay.weekNumber === 0
+                ? 'Get Started'
+                : essay.weekNumber
+                  ? `Week ${essay.weekNumber}`
+                  : 'Library'}
+            </div>
             <h2 className="serif">{essay.questionText}</h2>
             {note ? (
               <>
+                {note.reviewComment && (
+                  <p>
+                    <strong>Review comment. </strong>
+                    {note.reviewComment}
+                  </p>
+                )}
                 <p>
                   <strong>Craft notes. </strong>
                   {note.craftNotes}

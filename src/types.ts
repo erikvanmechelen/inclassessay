@@ -1,7 +1,8 @@
 export type AgeBand = '6-10' | '11-15' | '16+'
 export type EssayStatus = 'new' | 'reviewed' | 'winner'
 export type MemberRole = 'thinker' | 'admin'
-export type QuestionKind = 'weekly' | 'sample' | 'tbd' | 'bonus'
+export type QuestionKind = 'weekly' | 'sample' | 'tbd' | 'bonus' | 'onboarding'
+export type NewsletterSegment = 'member' | 'non_member'
 export type BackendMode = 'demo' | 'supabase'
 export type MapStopId = 'forum' | 'laureates' | 'observatory' | 'tinker'
 
@@ -46,8 +47,24 @@ export interface FeedbackNote {
   essayId: string
   craftNotes: string
   reasoningNotes: string
+  reviewComment: string
   createdAt: string
   updatedAt: string
+}
+
+export interface NewsletterSubscriber {
+  id: string
+  email: string
+  name: string
+  segment: NewsletterSegment
+  userId: string | null
+  createdAt: string
+}
+
+export interface NewsletterSignupInput {
+  email: string
+  name?: string
+  segment: NewsletterSegment
 }
 
 export interface Question {
@@ -103,4 +120,5 @@ export interface Unlocks {
   observatoryOpen: boolean
   tinkerOpen: boolean
   rhythmWeeks: number
+  onboardingBadge: boolean
 }

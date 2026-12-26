@@ -2,6 +2,8 @@ import type {
   Essay,
   EssayFilters,
   FeedbackNote,
+  NewsletterSignupInput,
+  NewsletterSubscriber,
   Profile,
   SignUpInput,
   SubmitEssayInput,
@@ -13,8 +15,10 @@ import {
   demoFilterEssays,
   demoListEssays,
   demoListFeedback,
+  demoListNewsletter,
   demoListProfiles,
   demoSaveFeedback,
+  demoSubscribeNewsletter,
   demoSetPaid,
   demoSignIn,
   demoSignUp,
@@ -25,7 +29,16 @@ import {
   setDemoSessionUserId,
 } from './demoStore'
 import { createId } from './ids'
-import { mapEssay, mapFeedback, mapProfile, type EssayRow, type FeedbackRow, type ProfileRow } from './mappers'
+import {
+  mapEssay,
+  mapFeedback,
+  mapNewsletter,
+  mapProfile,
+  type EssayRow,
+  type FeedbackRow,
+  type NewsletterRow,
+  type ProfileRow,
+} from './mappers'
 import { HANDWRITTEN_BUCKET, isSupabaseConfigured, supabase } from './supabase'
 
 export const backendMode = isSupabaseConfigured ? 'supabase' : 'demo'
@@ -310,9 +323,10 @@ export async function adminSaveFeedback(
   essayId: string,
   craftNotes: string,
   reasoningNotes: string,
+  reviewComment = '',
 ): Promise<void> {
   if (backendMode === 'demo') {
-    demoSaveFeedback(essayId, craftNotes, reasoningNotes)
+    demoSaveFeedback(essayId, craftNotes, reasoningNotes, reviewComment)
     return
   }
   const client = requireClient()
@@ -323,11 +337,54 @@ export async function adminSaveFeedback(
       admin_id: profile?.id,
       craft_notes: craftNotes,
       reasoning_notes: reasoningNotes,
+      review_comment: reviewComment,
     },
     { onConflict: 'essay_id' },
   )
   if (error) throw error
   await adminUpdateEssay(essayId, { status: 'reviewed' })
+}
+
+export async function adminListFeedback(): Promise<FeedbackNote[]> {
+  if (backendMode === 'demo') return demoListFeedback()
+  const client = requireClient()
+  const { data, error } = await client.from('feedback_notes').select('*')
+  if (error) throw error
+  return (data as FeedbackRow[]).map(mapFeedback)
+}
+
+export async function subscribeNewsletter(input: NewsletterSignupInput): Promise<NewsletterSubscriber> {
+  const profile = await getCurrentProfile()
+  if (backendMode === 'demo') {
+    return demoSubscribeNewsletter(input, input.segment === 'member' ? profile?.id ?? null : null)
+  }
+  const client = requireClient()
+  const { data, error } = await client
+    .from('newsletter_subscribers')
+    .upsert(
+      {
+        email: input.email.trim().toLowerCase(),
+        name: input.name?.trim() ?? '',
+        segment: input.segment,
+        user_id: input.segment === 'member' ? profile?.id ?? null : null,
+      },
+      { onConflict: 'email,segment' },
+    )
+    .select('*')
+    .single()
+  if (error) throw error
+  return mapNewsletter(data as NewsletterRow)
+}
+
+export async function adminListNewsletter(): Promise<NewsletterSubscriber[]> {
+  if (backendMode === 'demo') return demoListNewsletter()
+  const client = requireClient()
+  const { data, error } = await client
+    .from('newsletter_subscribers')
+    .select('*')
+    .order('created_at', { ascending: false })
+  if (error) throw error
+  return (data as NewsletterRow[]).map(mapNewsletter)
 }
 
 export async function adminSetPaid(userId: string, isPaid: boolean): Promise<void> {

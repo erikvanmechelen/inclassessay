@@ -4,6 +4,8 @@ import type {
   EssayFilters,
   FeedbackNote,
   MemberRole,
+  NewsletterSignupInput,
+  NewsletterSubscriber,
   Profile,
   SignUpInput,
   SubmitEssayInput,
@@ -14,6 +16,7 @@ const USERS_KEY = 'ice.demo.users'
 const SESSION_KEY = 'ice.demo.session'
 const ESSAYS_KEY = 'ice.demo.essays'
 const FEEDBACK_KEY = 'ice.demo.feedback'
+const NEWSLETTER_KEY = 'ice.demo.newsletter'
 const ADMIN_KEY = 'ice.demo.adminDesk'
 const PAID_PREVIEW_KEY = 'ice.demo.paidPreview'
 const DB_NAME = 'ice-demo-files'
@@ -329,24 +332,29 @@ export function demoUpdateEssay(
 }
 
 export function demoListFeedback(): FeedbackNote[] {
-  return readJson<FeedbackNote[]>(FEEDBACK_KEY, [])
+  return readJson<FeedbackNote[]>(FEEDBACK_KEY, []).map((note) => ({
+    ...note,
+    reviewComment: note.reviewComment ?? '',
+  }))
 }
 
 export function demoSaveFeedback(
   essayId: string,
   craftNotes: string,
   reasoningNotes: string,
+  reviewComment = '',
 ): FeedbackNote {
   const notes = demoListFeedback()
   const existing = notes.find((note) => note.essayId === essayId)
   const stamp = nowIso()
   const saved: FeedbackNote = existing
-    ? { ...existing, craftNotes, reasoningNotes, updatedAt: stamp }
+    ? { ...existing, craftNotes, reasoningNotes, reviewComment, updatedAt: stamp }
     : {
         id: createId('feedback'),
         essayId,
         craftNotes,
         reasoningNotes,
+        reviewComment,
         createdAt: stamp,
         updatedAt: stamp,
       }
@@ -377,6 +385,31 @@ export function demoListProfiles(): Profile[] {
 export async function demoFileUrl(path: string): Promise<string | null> {
   const blob = await getFile(path)
   return blob ? URL.createObjectURL(blob) : null
+}
+
+export function demoListNewsletter(): NewsletterSubscriber[] {
+  return readJson<NewsletterSubscriber[]>(NEWSLETTER_KEY, [])
+}
+
+export function demoSubscribeNewsletter(
+  input: NewsletterSignupInput,
+  userId: string | null,
+): NewsletterSubscriber {
+  const email = input.email.trim().toLowerCase()
+  if (!email || !email.includes('@')) throw new Error('Enter a valid email address.')
+  const current = demoListNewsletter()
+  const existing = current.find((entry) => entry.email === email && entry.segment === input.segment)
+  if (existing) return existing
+  const saved: NewsletterSubscriber = {
+    id: createId('newsletter'),
+    email,
+    name: input.name?.trim() ?? '',
+    segment: input.segment,
+    userId,
+    createdAt: nowIso(),
+  }
+  writeJson(NEWSLETTER_KEY, [saved, ...current])
+  return saved
 }
 
 export type { AgeBand, MemberRole }

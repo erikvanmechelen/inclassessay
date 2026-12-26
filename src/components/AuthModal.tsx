@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { sendMagicLink, signIn, signUp } from '../lib/backend'
 import { AGE_BANDS } from '../lib/ageBands'
 import { useSession } from '../context/SessionContext'
@@ -6,6 +7,7 @@ import type { AgeBand } from '../types'
 
 export function AuthModal() {
   const { authOpen, closeAuth, refresh, mode } = useSession()
+  const navigate = useNavigate()
   const [tab, setTab] = useState<'in' | 'up'>('in')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -26,6 +28,7 @@ export function AuthModal() {
       else await signUp({ email, password, displayName, thinkerHandle, ageBand })
       await refresh()
       closeAuth()
+      if (tab === 'up') navigate('/get-started')
     } catch (err) {
       setMessage(err instanceof Error ? err.message : 'Could not sign in.')
     } finally {

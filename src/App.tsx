@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import { AppShell } from './components/AppShell'
 import { AdminPage } from './pages/AdminPage'
 import { ArchivePage } from './pages/ArchivePage'
+import { GetStartedPage } from './pages/GetStartedPage'
 import { HomePage } from './pages/HomePage'
 import { MembershipPage } from './pages/MembershipPage'
 import { ObservatoryPage } from './pages/ObservatoryPage'
@@ -15,6 +16,7 @@ export default function App() {
     <Routes>
       <Route element={<AppShell />}>
         <Route path="/" element={<HomePage />} />
+        <Route path="/get-started" element={<GetStartedPage />} />
         <Route path="/studio" element={<StudioPage />} />
         <Route path="/studio/:questionId" element={<StudioPage />} />
         <Route path="/map" element={<WorldMapPage />} />

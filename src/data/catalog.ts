@@ -23,6 +23,18 @@ export const FILTER_CATEGORIES = [
   'Finance and money',
 ] as const
 
+export const GET_STARTED_PROMPT =
+  'Describe a recent goal where you were successful and one where you were less than successful, and compare the preparation of thought, imagination, planning, and implementation.'
+
+export const GET_STARTED_QUESTION: Question = {
+  id: 'get-started',
+  weekNumber: 0,
+  prompt: GET_STARTED_PROMPT,
+  categories: ['Reading and writing', 'Philosophy'],
+  kind: 'onboarding',
+  title: 'Get Started',
+}
+
 export const WEEKLY_QUESTIONS: Question[] = [
   {
     id: 'week-1',
@@ -355,6 +367,7 @@ export const SAMPLE_ARCHIVE: ArchiveEntry[] = [
 ]
 
 export const ALL_QUESTIONS: Question[] = [
+  GET_STARTED_QUESTION,
   ...WEEKLY_QUESTIONS,
   ...SAMPLE_LIBRARY,
   ...BONUS_QUESTIONS,

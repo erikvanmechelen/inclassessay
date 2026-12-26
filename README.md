@@ -16,6 +16,14 @@ Human-written questions, human-written essays, and human evaluation. Thinkers pr
 | 8 | Describe the practical steps to regenerative farming for either a backyard low-acreage garden or a low-acreage farm or a mid-acreage farm. | Natural environment, Nutrition |
 | 9 | Lay out the thematic differences between treatment approaches to common forms of cancer. For example, compare the modern pharmaceutical approach with a holistic non-pharmaceutical treatment approach. | Longevity and health, Nutrition |
 
+## Get Started
+
+New thinkers can begin with a ~5-minute onboarding essay:
+
+> Describe a recent goal where you were successful and one where you were less than successful, and compare the preparation of thought, imagination, planning, and implementation.
+
+Submitting it awards the First Flight / First Spark badge, counts toward essays completed, and appears in Admin Review as Get Started / Week 0.
+
 Additional library questions, archive winners, and sample feedback are labeled as samples.
 
 ## Local development
@@ -25,7 +33,7 @@ npm install
 npm run dev
 ```
 
-Without Supabase keys, the app runs in **Demo Mode** and stores accounts, essays, and handwritten pages in the browser. Use the Demo Admin toggle to open the Admin Review Desk. Seeded demo logins:
+Without Supabase keys, the app runs in **Demo Mode** and stores accounts, essays, handwritten pages, feedback, and newsletter signups in the browser. Sign out and sign back in as the other demo account to test the writer → admin → writer feedback loop. Seeded demo logins:
 
 - Admin: `erik@demo.ice` / `review-desk`
 - Sample thinker: `thinker@demo.ice` / `think-then-write`
@@ -33,7 +41,7 @@ Without Supabase keys, the app runs in **Demo Mode** and stores accounts, essays
 ## Connect Supabase (real login and Week 1 upload)
 
 1. Create a free project at [https://supabase.com](https://supabase.com).
-2. Open **SQL Editor**, paste the contents of `supabase/schema.sql`, and run it.
+2. Open **SQL Editor**, paste the contents of `supabase/schema.sql`, and run it. If the project already ran an earlier schema, run the file again so `review_comment` and `newsletter_subscribers` are added.
 3. In **Authentication → Providers**, keep Email enabled. Optional: enable magic links.
 4. Copy `.env.example` to `.env.local` and set:
    - `VITE_SUPABASE_URL` — Project Settings → API → Project URL

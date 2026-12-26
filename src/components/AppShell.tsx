@@ -30,6 +30,7 @@ export function AppShell() {
           <NavLink to="/" end>
             Home
           </NavLink>
+          <NavLink to="/get-started">Get Started</NavLink>
           <NavLink to="/studio">Studio</NavLink>
           <NavLink to="/map">World Map</NavLink>
           <NavLink to="/archive">Archive</NavLink>

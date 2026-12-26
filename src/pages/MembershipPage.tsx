@@ -1,3 +1,5 @@
+import { NewsletterSignup } from '../components/NewsletterSignup'
+
 export function MembershipPage() {
   return (
     <main className="page">
@@ -34,6 +36,7 @@ export function MembershipPage() {
           Member from the Admin Review Desk.
         </p>
       </section>
+      <NewsletterSignup />
     </main>
   )
 }

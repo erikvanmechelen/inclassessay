@@ -40,6 +40,7 @@ create table if not exists public.feedback_notes (
   admin_id uuid references public.profiles (id) on delete set null,
   craft_notes text not null default '',
   reasoning_notes text not null default '',
+  review_comment text not null default '',
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
@@ -48,6 +49,18 @@ create index if not exists essays_user_id_idx on public.essays (user_id);
 create index if not exists essays_week_number_idx on public.essays (week_number);
 create index if not exists essays_winner_idx on public.essays (is_winner);
 create index if not exists essays_status_idx on public.essays (status);
+
+alter table public.feedback_notes add column if not exists review_comment text not null default '';
+
+create table if not exists public.newsletter_subscribers (
+  id uuid primary key default gen_random_uuid(),
+  email text not null,
+  name text not null default '',
+  segment text not null check (segment in ('member', 'non_member')),
+  user_id uuid references public.profiles (id) on delete set null,
+  created_at timestamptz not null default now(),
+  unique (email, segment)
+);
 
 create or replace function public.is_admin()
 returns boolean
@@ -91,6 +104,7 @@ create trigger on_auth_user_created
 alter table public.profiles enable row level security;
 alter table public.essays enable row level security;
 alter table public.feedback_notes enable row level security;
+alter table public.newsletter_subscribers enable row level security;
 
 drop policy if exists "profiles_select_own_or_admin" on public.profiles;
 create policy "profiles_select_own_or_admin"
@@ -150,7 +164,8 @@ create policy "essays_update_own_or_admin"
   );
 
 drop policy if exists "feedback_select_paid_owner_or_admin" on public.feedback_notes;
-create policy "feedback_select_paid_owner_or_admin"
+drop policy if exists "feedback_select_owner_or_admin" on public.feedback_notes;
+create policy "feedback_select_owner_or_admin"
   on public.feedback_notes for select
   to authenticated
   using (
@@ -158,10 +173,8 @@ create policy "feedback_select_paid_owner_or_admin"
     or exists (
       select 1
       from public.essays e
-      join public.profiles p on p.id = e.user_id
       where e.id = feedback_notes.essay_id
         and e.user_id = auth.uid()
-        and p.is_paid = true
     )
   );
 
@@ -227,6 +240,37 @@ create policy "handwritten_owner_delete"
       or public.is_admin()
     )
   );
+
+drop policy if exists "newsletter_insert_anyone" on public.newsletter_subscribers;
+create policy "newsletter_insert_anyone"
+  on public.newsletter_subscribers for insert
+  to anon, authenticated
+  with check (
+    (segment = 'non_member' and user_id is null)
+    or (segment = 'member' and user_id = auth.uid())
+  );
+
+drop policy if exists "newsletter_select_own_or_admin" on public.newsletter_subscribers;
+create policy "newsletter_select_own_or_admin"
+  on public.newsletter_subscribers for select
+  to anon, authenticated
+  using (
+    public.is_admin()
+    or (auth.uid() is not null and user_id = auth.uid())
+  );
+
+drop policy if exists "newsletter_update_own" on public.newsletter_subscribers;
+create policy "newsletter_update_own"
+  on public.newsletter_subscribers for update
+  to authenticated
+  using (user_id = auth.uid() or public.is_admin())
+  with check (user_id = auth.uid() or public.is_admin());
+
+drop policy if exists "newsletter_delete_own" on public.newsletter_subscribers;
+create policy "newsletter_delete_own"
+  on public.newsletter_subscribers for delete
+  to authenticated
+  using (user_id = auth.uid() or public.is_admin());
 
 -- Promote Erik after the first sign-up:
 -- update public.profiles set role = 'admin' where email = 'YOUR_EMAIL@example.com';

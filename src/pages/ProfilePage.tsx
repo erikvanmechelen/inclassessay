@@ -6,7 +6,7 @@ import { updateProfile } from '../lib/backend'
 import type { AgeBand } from '../types'
 
 export function ProfilePage() {
-  const { profile, essays, unlocks, openAuth, refresh } = useSession()
+  const { profile, essays, feedback, unlocks, openAuth, refresh } = useSession()
   const [displayName, setDisplayName] = useState(profile?.displayName ?? '')
   const [handle, setHandle] = useState(profile?.thinkerHandle ?? '')
   const [ageBand, setAgeBand] = useState<AgeBand>(profile?.ageBand ?? '16+')
@@ -53,6 +53,12 @@ export function ProfilePage() {
             <div className="kicker">Repetition rhythm</div>
             <strong>{unlocks.rhythmWeeks} week{unlocks.rhythmWeeks === 1 ? '' : 's'}</strong>
           </div>
+          {unlocks.onboardingBadge && (
+            <div className="q-card">
+              <div className="kicker">Onboarding badge</div>
+              <strong>First Flight · First Spark</strong>
+            </div>
+          )}
         </div>
       </section>
       <section className="card">
@@ -103,19 +109,53 @@ export function ProfilePage() {
           Your essays
         </h2>
         {essays.length === 0 && <p className="muted">No essays submitted yet.</p>}
-        {essays.map((essay) => (
-          <article key={essay.id} className="q-card" style={{ marginBottom: '0.6rem' }}>
-            <div className="kicker">
-              {essay.weekNumber ? `Week ${essay.weekNumber}` : 'Library'} · {essay.status}
-              {essay.isWinner ? ' · Winner' : ''}
-            </div>
-            <strong>{essay.questionText}</strong>
-            <p>{essay.typedBody || 'Handwritten submission'}</p>
-            {essay.handwritten.length > 0 && (
-              <p className="muted">{essay.handwritten.length} handwritten page(s) attached.</p>
-            )}
-          </article>
-        ))}
+        {essays.map((essay) => {
+          const note = feedback.find((item) => item.essayId === essay.id)
+          return (
+            <article key={essay.id} className="q-card" style={{ marginBottom: '0.6rem' }}>
+              <div className="kicker">
+                {essay.questionId === 'get-started' || essay.weekNumber === 0
+                  ? 'Get Started'
+                  : essay.weekNumber
+                    ? `Week ${essay.weekNumber}`
+                    : 'Library'}{' '}
+                · {essay.status}
+                {essay.isWinner ? ' · Winner' : ''}
+              </div>
+              <strong>{essay.questionText}</strong>
+              <p>{essay.typedBody || 'Handwritten submission'}</p>
+              {essay.handwritten.length > 0 && (
+                <p className="muted">{essay.handwritten.length} handwritten page(s) attached.</p>
+              )}
+              {note ? (
+                <div>
+                  {note.reviewComment && (
+                    <p>
+                      <strong>Review comment. </strong>
+                      {note.reviewComment}
+                    </p>
+                  )}
+                  {note.craftNotes && (
+                    <p>
+                      <strong>Craft notes. </strong>
+                      {note.craftNotes}
+                    </p>
+                  )}
+                  {note.reasoningNotes && (
+                    <p>
+                      <strong>Reasoning notes. </strong>
+                      {note.reasoningNotes}
+                    </p>
+                  )}
+                </div>
+              ) : (
+                <p className="muted">No human comments yet.</p>
+              )}
+            </article>
+          )
+        })}
+        <Link to="/get-started">Get Started essay</Link>
+        {' · '}
         <Link to="/studio/week-1">Write another essay</Link>
       </section>
     </main>
