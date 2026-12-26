@@ -116,7 +116,11 @@ drop policy if exists "profiles_insert_own" on public.profiles;
 create policy "profiles_insert_own"
   on public.profiles for insert
   to authenticated
-  with check (id = auth.uid());
+  with check (
+    id = auth.uid()
+    and role = 'thinker'
+    and is_paid = false
+  );
 
 drop policy if exists "profiles_update_own" on public.profiles;
 create policy "profiles_update_own"
@@ -146,7 +150,13 @@ drop policy if exists "essays_insert_own" on public.essays;
 create policy "essays_insert_own"
   on public.essays for insert
   to authenticated
-  with check (user_id = auth.uid() and pledge_accepted = true);
+  with check (
+    user_id = auth.uid()
+    and pledge_accepted = true
+    and is_winner = false
+    and status = 'new'
+    and award_title is null
+  );
 
 drop policy if exists "essays_update_own_or_admin" on public.essays;
 create policy "essays_update_own_or_admin"
