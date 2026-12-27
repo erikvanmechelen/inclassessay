@@ -112,13 +112,15 @@ export async function signUp(input: SignUpInput): Promise<Profile> {
   })
   if (error) throw error
   if (!data.user) throw new Error('Sign up did not return a user.')
-  await client.from('profiles').upsert({
-    id: data.user.id,
-    email: input.email.trim(),
-    display_name: input.displayName.trim(),
-    thinker_handle: input.thinkerHandle.trim(),
-    age_band: input.ageBand,
-  })
+  if (data.session) {
+    await client.from('profiles').upsert({
+      id: data.user.id,
+      email: input.email.trim(),
+      display_name: input.displayName.trim(),
+      thinker_handle: input.thinkerHandle.trim(),
+      age_band: input.ageBand,
+    })
+  }
   const profile = await getCurrentProfile()
   if (!profile) throw new Error('Account created. Check your email if confirmation is required, then sign in.')
   return profile
@@ -141,7 +143,7 @@ export async function sendMagicLink(email: string): Promise<void> {
   const client = requireClient()
   const { error } = await client.auth.signInWithOtp({
     email: email.trim(),
-    options: { emailRedirectTo: window.location.origin },
+    options: { emailRedirectTo: `${window.location.origin}/` },
   })
   if (error) throw error
 }

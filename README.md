@@ -41,10 +41,12 @@ Without Supabase keys, the app runs in **Demo Mode** and stores accounts, essays
 2. Open **SQL Editor**, paste the contents of `supabase/schema.sql`, and run it. If the project already ran an earlier schema, run the file again so `review_comment` and `newsletter_subscribers` are added.
 3. In **Authentication → Providers**, keep Email enabled. Optional: enable magic links.
 4. Copy `.env.example` to `.env.local` and set:
-   - `VITE_SUPABASE_URL` — Project Settings → API → Project URL
-   - `VITE_SUPABASE_ANON_KEY` — Project Settings → API → `anon` `public` key
-5. Restart `npm run dev`, sign up, then submit a Week 1 essay (typed and/or handwritten pages).
-6. Promote your account to admin after the first sign-up:
+   - `VITE_SUPABASE_URL` — `https://vmkjakhlqrmvhnuhbirv.supabase.co`
+   - `VITE_SUPABASE_ANON_KEY` — Project Settings → API → publishable key (`sb_publishable_...`) or legacy `anon` key
+   The published Grok Build app reads the same publishable key from the `SUPABASE_ANON_KEY` App Secret.
+5. In Supabase **Authentication → URL Configuration**, set the Site URL to `https://in-class-essay-6241.apps.grok.bot` and add that address to Redirect URLs.
+6. Restart `npm run dev`, sign up, then submit a Week 1 essay (typed and/or handwritten pages).
+7. Promote your account to admin after the first sign-up:
 
 ```sql
 update public.profiles set role = 'admin' where email = 'YOUR_EMAIL@example.com';
