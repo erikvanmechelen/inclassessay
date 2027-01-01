@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { NewsletterSignup } from '../components/NewsletterSignup'
+import { PromptBlock } from '../components/PromptBlock'
 import { useSession } from '../context/SessionContext'
 import {
   FEATURED_QUESTION,
@@ -65,7 +66,7 @@ export function HomePage() {
             Welcome to the weekly desk
           </h2>
           <p>
-            This studio is built for a long collaboration. Weeks 1–9 are posted as written. The rest
+            This studio is built for a long collaboration. Weeks 1–10 are posted as written. The rest
             of the library, archive entries, and sample feedback are labeled as samples.
           </p>
           <Link className="btn primary" to="/studio/week-1">
@@ -95,7 +96,7 @@ export function HomePage() {
 
       <section className="card">
         <div className="kicker">Featured this week</div>
-        <h2 className="serif">{FEATURED_QUESTION.prompt}</h2>
+        <PromptBlock question={FEATURED_QUESTION} />
         <div className="chips">
           {FEATURED_QUESTION.categories.map((item) => (
             <span className="chip" key={item}>
@@ -110,12 +111,16 @@ export function HomePage() {
 
       <section className="card">
         <div className="kicker">Weekly schedule</div>
-        <h2 className="serif">The first nine weeks</h2>
+        <h2 className="serif">The first ten weeks</h2>
         <div className="library-grid">
           {WEEKLY_QUESTIONS.map((question) => (
             <article className="q-card" key={question.id}>
               <div className="kicker">Week {question.weekNumber}</div>
-              <strong>{question.title ?? question.prompt}</strong>
+              {question.bonus ? (
+                <PromptBlock question={question} />
+              ) : (
+                <strong>{question.title ?? question.prompt}</strong>
+              )}
               <div className="chips">
                 {question.categories.map((item) => (
                   <span className="chip" key={item}>
@@ -123,7 +128,7 @@ export function HomePage() {
                   </span>
                 ))}
               </div>
-              <Link to={`/studio/${question.id}`}>Practice this question</Link>
+              <Link to={`/studio/week-${question.weekNumber}`}>Practice this question</Link>
             </article>
           ))}
         </div>
@@ -157,8 +162,14 @@ export function HomePage() {
               <div className="kicker">
                 {question.kind === 'weekly' ? `Week ${question.weekNumber}` : 'Sample prompt'}
               </div>
-              <strong>{question.title ?? question.prompt}</strong>
-              {question.title && <p className="muted">{question.prompt}</p>}
+              {question.bonus ? (
+                <PromptBlock question={question} />
+              ) : (
+                <>
+                  <strong>{question.title ?? question.prompt}</strong>
+                  {question.title && <p className="muted">{question.prompt}</p>}
+                </>
+              )}
               <div className="chips">
                 {question.categories.map((item) => (
                   <span className="chip" key={item}>
@@ -166,7 +177,9 @@ export function HomePage() {
                   </span>
                 ))}
               </div>
-              <Link to={`/studio/${question.id}`}>Practice this question</Link>
+              <Link to={question.kind === 'weekly' ? `/studio/week-${question.weekNumber}` : `/studio/${question.id}`}>
+                Practice this question
+              </Link>
             </article>
           ))}
         </div>

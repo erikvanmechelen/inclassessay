@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { AdminNewsletter } from './AdminNewsletter'
 import { useSession } from '../context/SessionContext'
-import { FILTER_CATEGORIES, WEEKLY_QUESTIONS } from '../data/catalog'
+import { FILTER_CATEGORIES, WEEKLY_QUESTIONS, currentWeekNumber } from '../data/catalog'
 import {
   adminListEssays,
   adminListFeedback,
@@ -15,7 +15,8 @@ import type { AgeBand, Essay, EssayStatus, FeedbackNote, NewsletterSubscriber, P
 
 function essayLabel(essay: Essay): string {
   if (essay.questionId === 'get-started' || essay.weekNumber === 0) return 'Get Started'
-  return essay.weekNumber ? `Week ${essay.weekNumber}` : 'Library'
+  const weekNumber = currentWeekNumber(essay.questionId, essay.weekNumber)
+  return weekNumber ? `Week ${weekNumber}` : 'Library'
 }
 
 export function AdminPage() {

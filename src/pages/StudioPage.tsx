@@ -3,7 +3,8 @@ import { Link, useParams } from 'react-router-dom'
 import { HandwritingUpload } from '../components/HandwritingUpload'
 import { ThinkWriteTimer } from '../components/ThinkWriteTimer'
 import { useSession } from '../context/SessionContext'
-import { FEATURED_QUESTION, WEEKLY_QUESTIONS, questionById } from '../data/catalog'
+import { PromptBlock } from '../components/PromptBlock'
+import { FEATURED_QUESTION, WEEKLY_QUESTIONS, questionForRoute } from '../data/catalog'
 import { AGE_BANDS } from '../lib/ageBands'
 import { submitEssay } from '../lib/backend'
 import type { AgeBand } from '../types'
@@ -11,7 +12,7 @@ import type { AgeBand } from '../types'
 export function StudioPage() {
   const { questionId } = useParams()
   const { profile, openAuth, refresh } = useSession()
-  const question = questionById(questionId ?? '') ?? FEATURED_QUESTION
+  const question = questionForRoute(questionId ?? '') ?? FEATURED_QUESTION
   const [ageBand, setAgeBand] = useState<AgeBand>(profile?.ageBand ?? '16+')
   const [outline, setOutline] = useState('')
   const [typedBody, setTypedBody] = useState('')
@@ -52,7 +53,7 @@ export function StudioPage() {
         <h1 className="serif" style={{ marginTop: 0 }}>
           {question.title ?? (question.weekNumber ? `Week ${question.weekNumber}` : 'Studio')}
         </h1>
-        <p>{question.prompt}</p>
+        <PromptBlock question={question} />
         <div className="chips">
           {question.categories.map((item) => (
             <span className="chip" key={item}>
@@ -64,7 +65,7 @@ export function StudioPage() {
         </div>
         <div className="pill-row" style={{ marginTop: '0.8rem' }}>
           {weeklyChoices.map((item) => (
-            <Link key={item.id} className="chip" to={`/studio/${item.id}`}>
+            <Link key={item.id} className="chip" to={`/studio/week-${item.weekNumber}`}>
               Week {item.weekNumber}
             </Link>
           ))}

@@ -39,6 +39,7 @@ import {
   type NewsletterRow,
   type ProfileRow,
 } from './mappers'
+import { currentWeekNumber } from '../data/catalog'
 import { HANDWRITTEN_BUCKET, isSupabaseConfigured, supabase } from './supabase'
 
 export const backendMode = isSupabaseConfigured ? 'supabase' : 'demo'
@@ -48,13 +49,18 @@ function requireClient() {
   return supabase
 }
 
+function withCurrentWeek(essay: Essay): Essay {
+  return { ...essay, weekNumber: currentWeekNumber(essay.questionId, essay.weekNumber) }
+}
+
 async function withPreviews(essays: Essay[]): Promise<Essay[]> {
+  const resolved = essays.map(withCurrentWeek)
   if (backendMode === 'demo') {
-    return Promise.all(essays.map((essay) => demoAttachPreviews(essay)))
+    return Promise.all(resolved.map((essay) => demoAttachPreviews(essay)))
   }
   const client = requireClient()
   return Promise.all(
-    essays.map(async (essay) => {
+    resolved.map(async (essay) => {
       const handwritten = await Promise.all(
         essay.handwritten.map(async (file) => {
           const { data } = await client.storage
@@ -281,12 +287,14 @@ export async function adminListEssays(filters: EssayFilters): Promise<Essay[]> {
   }
   const client = requireClient()
   let query = client.from('essays').select('*').order('created_at', { ascending: false })
-  if (filters.weekNumber && filters.weekNumber !== 'all') query = query.eq('week_number', filters.weekNumber)
   if (filters.ageBand && filters.ageBand !== 'all') query = query.eq('age_band', filters.ageBand)
   if (filters.status && filters.status !== 'all') query = query.eq('status', filters.status)
   const { data, error } = await query
   if (error) throw error
-  let essays = (data as EssayRow[]).map(mapEssay)
+  let essays = (data as EssayRow[]).map(mapEssay).map(withCurrentWeek)
+  if (filters.weekNumber && filters.weekNumber !== 'all') {
+    essays = essays.filter((essay) => essay.weekNumber === filters.weekNumber)
+  }
   if (filters.category && filters.category !== 'all') {
     essays = essays.filter((essay) => essay.categories.includes(filters.category as string))
   }

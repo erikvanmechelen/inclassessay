@@ -10,6 +10,7 @@ import type {
   SignUpInput,
   SubmitEssayInput,
 } from '../types'
+import { currentWeekNumber } from '../data/catalog'
 import { createId, nowIso } from './ids'
 
 const USERS_KEY = 'ice.demo.users'
@@ -270,7 +271,11 @@ export async function demoSubmitEssay(
 
 export function demoFilterEssays(essays: Essay[], filters: EssayFilters): Essay[] {
   return essays.filter((essay) => {
-    if (filters.weekNumber && filters.weekNumber !== 'all' && essay.weekNumber !== filters.weekNumber) {
+    if (
+      filters.weekNumber &&
+      filters.weekNumber !== 'all' &&
+      currentWeekNumber(essay.questionId, essay.weekNumber) !== filters.weekNumber
+    ) {
       return false
     }
     if (filters.category && filters.category !== 'all' && !essay.categories.includes(filters.category)) {

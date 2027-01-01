@@ -74,6 +74,7 @@ export interface Question {
   categories: string[]
   kind: QuestionKind
   title?: string
+  bonus?: string
 }
 
 export interface ArchiveEntry {

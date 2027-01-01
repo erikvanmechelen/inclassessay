@@ -35,38 +35,55 @@ export const GET_STARTED_QUESTION: Question = {
   title: 'Get Started',
 }
 
+export const MOON_BASE_PROMPT =
+  'Explore the prospect of establishing a moon base. As a wrinkle, consider two options: Option 1, there are already inhabitants of the moon. Option 2, there are not already inhabitants. Bonus: explore the same question for establishing a base on Mars. As a wrinkle, look into the future forecasting groups\' remote viewing of 3I/ATLAS, which potentially seeded Mars for space aliens.'
+
+export const MOON_BASE_MAIN =
+  'Explore the prospect of establishing a moon base. As a wrinkle, consider two options: Option 1, there are already inhabitants of the moon. Option 2, there are not already inhabitants.'
+
+export const MOON_BASE_BONUS =
+  'Bonus: explore the same question for establishing a base on Mars. As a wrinkle, look into the future forecasting groups\' remote viewing of 3I/ATLAS, which potentially seeded Mars for space aliens.'
+
 export const WEEKLY_QUESTIONS: Question[] = [
   {
-    id: 'week-1',
+    id: 'moon-base',
     weekNumber: 1,
+    prompt: MOON_BASE_PROMPT,
+    bonus: MOON_BASE_BONUS,
+    categories: ['USO/UAP/UFO and extraterrestrials', 'Psychic arts', 'Natural environment'],
+    kind: 'weekly',
+  },
+  {
+    id: 'week-1',
+    weekNumber: 2,
     prompt: 'Explore the health of the American election system.',
     categories: ['Civics', 'Current events'],
     kind: 'weekly',
   },
   {
     id: 'week-2',
-    weekNumber: 2,
+    weekNumber: 3,
     prompt: 'What presidential term is Trump currently in? 1st, 2nd, 3rd?',
     categories: ['Current events', 'Civics'],
     kind: 'weekly',
   },
   {
     id: 'week-3',
-    weekNumber: 3,
+    weekNumber: 4,
     prompt: 'What is most important, spiritual, mental, or physical power.',
     categories: ['Philosophy', 'Longevity and health', 'Psychic arts'],
     kind: 'weekly',
   },
   {
     id: 'week-4',
-    weekNumber: 4,
+    weekNumber: 5,
     prompt: 'Which event in American history is most underrated? (Writer to apply own criteria.)',
     categories: ['History', 'Civics'],
     kind: 'weekly',
   },
   {
     id: 'week-5',
-    weekNumber: 5,
+    weekNumber: 6,
     prompt:
       "Consider the advantages and drawbacks of enforcing federal immigration law in Minnesota's sanctuary cities.",
     categories: ['Civics', 'Current events'],
@@ -74,7 +91,7 @@ export const WEEKLY_QUESTIONS: Question[] = [
   },
   {
     id: 'week-6',
-    weekNumber: 6,
+    weekNumber: 7,
     prompt:
       "What was Nikola Tesla's most important contribution? Can include those made during his life or those inventions and thought that have inspired people and technology since his passing.",
     categories: ['History', 'Building, fixing, and mending'],
@@ -82,7 +99,7 @@ export const WEEKLY_QUESTIONS: Question[] = [
   },
   {
     id: 'week-7',
-    weekNumber: 7,
+    weekNumber: 8,
     prompt:
       'Which historic or current teacher of manifestation has provided the best language to make the art and science of manifestation, using thought to create destiny, for the writer/thinker? (Options include but not limited to Neville Goddard, Charles F Haanel, Florence Scovil Shinn, Jesus Christ, clif high.)',
     categories: ['Manifestation', 'Philosophy'],
@@ -90,7 +107,7 @@ export const WEEKLY_QUESTIONS: Question[] = [
   },
   {
     id: 'week-8',
-    weekNumber: 8,
+    weekNumber: 9,
     prompt:
       'Describe the practical steps to regenerative farming for either a backyard low-acreage garden or a low-acreage farm or a mid-acreage farm.',
     categories: ['Natural environment', 'Nutrition'],
@@ -98,7 +115,7 @@ export const WEEKLY_QUESTIONS: Question[] = [
   },
   {
     id: 'week-9',
-    weekNumber: 9,
+    weekNumber: 10,
     prompt:
       'Lay out the thematic differences between treatment approaches to common forms of cancer. For example, compare the modern pharmaceutical approach with a holistic non-pharmaceutical treatment approach.',
     categories: ['Longevity and health', 'Nutrition'],
@@ -333,7 +350,7 @@ export const BONUS_QUESTIONS: Question[] = [
 export const SAMPLE_ARCHIVE: ArchiveEntry[] = [
   {
     id: 'archive-sample-1',
-    weekNumber: 1,
+    weekNumber: 2,
     prompt: 'Explore the health of the American election system.',
     categories: ['Civics', 'Current events'],
     thinkerHandle: 'Sample — North Desk',
@@ -344,7 +361,7 @@ export const SAMPLE_ARCHIVE: ArchiveEntry[] = [
   },
   {
     id: 'archive-sample-2',
-    weekNumber: 2,
+    weekNumber: 3,
     prompt: 'What presidential term is Trump currently in? 1st, 2nd, 3rd?',
     categories: ['Current events', 'Civics'],
     thinkerHandle: 'Sample — River Quill',
@@ -355,7 +372,7 @@ export const SAMPLE_ARCHIVE: ArchiveEntry[] = [
   },
   {
     id: 'archive-sample-3',
-    weekNumber: 3,
+    weekNumber: 4,
     prompt: 'What is most important, spiritual, mental, or physical power.',
     categories: ['Philosophy', 'Longevity and health', 'Psychic arts'],
     thinkerHandle: 'Sample — Lamp House',
@@ -375,6 +392,26 @@ export const ALL_QUESTIONS: Question[] = [
 
 export function questionById(id: string): Question | undefined {
   return ALL_QUESTIONS.find((question) => question.id === id)
+}
+
+export function questionForRoute(id: string): Question | undefined {
+  const weekMatch = /^week-(\d+)$/.exec(id)
+  if (weekMatch) {
+    const weekNumber = Number(weekMatch[1])
+    return WEEKLY_QUESTIONS.find((question) => question.weekNumber === weekNumber) ?? questionById(id)
+  }
+  return questionById(id)
+}
+
+export function currentWeekNumber(questionId: string, storedWeek: number | null): number | null {
+  return questionById(questionId)?.weekNumber ?? storedWeek
+}
+
+export function promptMain(question: Question): string {
+  if (!question.bonus) return question.prompt
+  return question.prompt.endsWith(` ${question.bonus}`)
+    ? question.prompt.slice(0, -question.bonus.length).trim()
+    : question.prompt
 }
 
 export function matchesCategory(question: Question, category: string | 'all'): boolean {

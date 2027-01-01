@@ -6,15 +6,18 @@ Human-written questions, human-written essays, and human evaluation. Thinkers pr
 
 | Week | Prompt | Categories |
 | --- | --- | --- |
-| 1 | Explore the health of the American election system. | Civics, Current events |
-| 2 | What presidential term is Trump currently in? 1st, 2nd, 3rd? | Current events, Civics |
-| 3 | What is most important, spiritual, mental, or physical power. | Philosophy, Longevity and health, Psychic arts |
-| 4 | Which event in American history is most underrated? (Writer to apply own criteria.) | History, Civics |
-| 5 | Consider the advantages and drawbacks of enforcing federal immigration law in Minnesota's sanctuary cities. | Civics, Current events |
-| 6 | What was Nikola Tesla's most important contribution? Can include those made during his life or those inventions and thought that have inspired people and technology since his passing. | History, Building, fixing, and mending |
-| 7 | Which historic or current teacher of manifestation has provided the best language to make the art and science of manifestation, using thought to create destiny, for the writer/thinker? (Options include but not limited to Neville Goddard, Charles F Haanel, Florence Scovil Shinn, Jesus Christ, clif high.) | Manifestation, Philosophy |
-| 8 | Describe the practical steps to regenerative farming for either a backyard low-acreage garden or a low-acreage farm or a mid-acreage farm. | Natural environment, Nutrition |
-| 9 | Lay out the thematic differences between treatment approaches to common forms of cancer. For example, compare the modern pharmaceutical approach with a holistic non-pharmaceutical treatment approach. | Longevity and health, Nutrition |
+| 1 | Explore the prospect of establishing a moon base. As a wrinkle, consider two options: Option 1, there are already inhabitants of the moon. Option 2, there are not already inhabitants. Bonus: explore the same question for establishing a base on Mars. As a wrinkle, look into the future forecasting groups' remote viewing of 3I/ATLAS, which potentially seeded Mars for space aliens. | USO/UAP/UFO and extraterrestrials, Psychic arts, Natural environment |
+| 2 | Explore the health of the American election system. | Civics, Current events |
+| 3 | What presidential term is Trump currently in? 1st, 2nd, 3rd? | Current events, Civics |
+| 4 | What is most important, spiritual, mental, or physical power. | Philosophy, Longevity and health, Psychic arts |
+| 5 | Which event in American history is most underrated? (Writer to apply own criteria.) | History, Civics |
+| 6 | Consider the advantages and drawbacks of enforcing federal immigration law in Minnesota's sanctuary cities. | Civics, Current events |
+| 7 | What was Nikola Tesla's most important contribution? Can include those made during his life or those inventions and thought that have inspired people and technology since his passing. | History, Building, fixing, and mending |
+| 8 | Which historic or current teacher of manifestation has provided the best language to make the art and science of manifestation, using thought to create destiny, for the writer/thinker? (Options include but not limited to Neville Goddard, Charles F Haanel, Florence Scovil Shinn, Jesus Christ, clif high.) | Manifestation, Philosophy |
+| 9 | Describe the practical steps to regenerative farming for either a backyard low-acreage garden or a low-acreage farm or a mid-acreage farm. | Natural environment, Nutrition |
+| 10 | Lay out the thematic differences between treatment approaches to common forms of cancer. For example, compare the modern pharmaceutical approach with a holistic non-pharmaceutical treatment approach. | Longevity and health, Nutrition |
+
+Existing submissions keep their prompt id. The app displays the current week from that id. To update stored `week_number` values in Supabase, run `supabase/migrations/20270101_shift_week_numbers.sql` once in the SQL editor. Do not run it twice.
 
 ## Get Started
 
